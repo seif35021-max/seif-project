@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشروع البكالوريا المصرية | سيف صابر جلال البحيري</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root { --bg: #060913; --card: rgba(17, 25, 40, 0.85); --primary: #38bdf8; --secondary: #818cf8; --accent: #c084fc; --danger: #f43f5e; --success: #10b981; --text: #f8fafc; --muted: #94a3b8; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+body { background: var(--bg); background-image: radial-gradient(circle at 15% 20%, rgba(56,189,248,0.15) 0%, transparent 40%), radial-gradient(circle at 85% 80%, rgba(192,132,252,0.15) 0%, transparent 40%); color: var(--text); line-height: 1.7; min-height: 100vh; }
+.container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.2rem; }
+header { text-align: center; padding: 2.8rem 1.5rem; background: var(--card); border: 1px solid rgba(56,189,248,0.3); border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); margin-bottom: 2.5rem; border-top: 4px solid var(--primary); }
+.badge { display: inline-block; background: rgba(56,189,248,0.15); color: var(--primary); border: 1px solid rgba(56,189,248,0.4); padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; }
+h1 { font-size: 2.2rem; font-weight: 900; color: #fff; margin-bottom: 1rem; }
+.sub-q { font-size: 1.1rem; color: var(--muted); max-width: 800px; margin: 0 auto 1.5rem; background: rgba(255,255,255,0.04); padding: 1rem; border-radius: 12px; border-right: 4px solid var(--accent); }
+.meta { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; font-size: 0.95rem; color: var(--primary); font-weight: 700; background: rgba(6,9,19,0.6); padding: 0.8rem; border-radius: 12px; }
+.sec-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 1.2rem; color: #fff; }
+.sec-title span { color: var(--primary); }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; margin-bottom: 3rem; }
+.card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 1.5rem; transition: 0.3s; }
+.card:hover { transform: translateY(-6px); border-color: var(--primary); }
+.card.focus { border: 2px solid var(--accent); background: linear-gradient(145deg, rgba(17,25,40,0.95), rgba(192,132,252,0.12)); }
+.tag { font-size: 0.85rem; color: var(--accent); font-weight: 700; display: block; margin-bottom: 0.4rem; }
+.sim-box { background: var(--card); border: 1px solid rgba(56,189,248,0.3); border-radius: 24px; padding: 2rem; margin-bottom: 3rem; }
+.presets { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.p-btn { background: rgba(255,255,255,0.07); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 0.6rem 1rem; border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+.p-btn:hover { background: rgba(56,189,248,0.25); border-color: var(--primary); }
+.sim-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; }
+@media (max-width: 800px) { .sim-grid { grid-template-columns: 1fr; } }
+.grp { margin-bottom: 1rem; }
+.grp label { display: block; margin-bottom: 0.4rem; font-weight: 700; color: var(--primary); }
+input, textarea { width: 100%; background: rgba(6,9,19,0.9); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 0.8rem; color: #fff; font-size: 1rem; outline: none; }
+input:focus, textarea:focus { border-color: var(--primary); }
+.run-btn { width: 100%; padding: 0.9rem; border: none; border-radius: 10px; background: linear-gradient(90deg, var(--primary), var(--secondary)); color: #060913; font-size: 1.1rem; font-weight: 900; cursor: pointer; }
+.res-panel { background: rgba(6,9,19,0.9); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem; }
+.banner { padding: 1rem; border-radius: 10px; text-align: center; font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem; background: rgba(255,255,255,0.05); }
+.spam { background: rgba(244,63,94,0.15); color: var(--danger); border: 1px solid var(--danger); }
+.safe { background: rgba(16,185,129,0.15); color: var(--success); border: 1px solid var(--success); }
+.bar { height: 12px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin: 0.5rem 0 1rem; }
+.fill { height: 100%; width: 0%; background: var(--success); transition: 0.5s; }
+.logs { list-style: none; font-size: 0.9rem; }
+.logs li { padding: 0.5rem 0.8rem; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 0.5rem; border-right: 3px solid var(--primary); }
+.num { display: inline-block; width: 30px; height: 30px; line-height: 30px; text-align: center; background: var(--primary); color: #060913; font-weight: 900; border-radius: 8px; margin-bottom: 0.6rem; }
+footer { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.1); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">المشروع البحثي لمادة البرمجة والذكاء الاصطناعي • البكالوريا المصرية 2026/2027</div>
+    <h1>التسلسل الهرمي لتقنيات الذكاء الاصطناعي</h1>
+    <div class="sub-q"><strong>السؤال الفرعي:</strong> "كيف يحل المبرمج مشكلة تصنيف البريد المزعج (Spam) بالبرمجة التقليدية (قواعد مكتوبة بصراحة)، وما مهامه الهندسية في ذلك؟"</div>
+    <div class="meta">
+      <span>👨‍🎓 الطالب: سيف صابر جلال البحيري</span>
+      <span>🏫 مدرسة أحمد سلامة الثانوية العسكرية بنين بمنوف</span>
+      <span>👩‍🏫 إشراف أ/ بسمة حماد</span>
+    </div>
+  </header>
+
+  <h2 class="sec-title"><span>01.</span> موقع البرمجة التقليدية في التسلسل الهرمي للـ AI</h2>
+  <div class="grid-4">
+    <div class="card focus">
+      <span class="tag">Level 0 • Symbolic AI</span>
+      <h3>البرمجة التقليدية</h3>
+      <p>يكتب المبرمج القواعد المنطقية (If-Else) يدوياً. البيانات + القواعد الصريحة = القرار.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Level 1 • AI</span>
+      <h3>الذكاء الاصطناعي</h3>
+      <p>المظلة الكبرى التي تهدف لمحاكاة القدرات الإدراكية للبشر في حل المشكلات.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Level 2 • ML</span>
+      <h3>تعلم الآلة</h3>
+      <p>تستنتج الآلة القواعد والأنماط تلقائياً من البيانات دون برمجة صريحة لكل حالة.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Level 3 • DL & Gen AI</span>
+      <h3>التعلم العميق والتوليدي</h3>
+      <p>شبكات عصبية عميقة قادرة على فهم السياق المعقد وتوليد محتوى جديد كلياً.</p>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span>02.</span> المحاكي التفاعلي: فلتر البريد المزعج بالقواعد الصريحة (Live Demo)</h2>
+  <div class="sim-box">
+    <p style="color: var(--muted); margin-bottom: 1rem;">اختبر رسائل مختلفة لترى كيف يطبق البرنامج القواعد الصريحة ويحسب نقاط الخطورة (عتبة الحظر = 5 نقاط):</p>
+    <div class="presets">
+      <button class="p-btn" onclick="loadPreset('blacklist')">🚨 تجربة 1: نطاق محظور (Blacklist)</button>
+      <button class="p-btn" onclick="loadPreset('obfuscated')">⚠️ تجربة 2: تحايل نصي (Fr33 + رابط)</button>
+      <button class="p-btn" onclick="loadPreset('safe')">✅ تجربة 3: رسالة مدرسية آمنة</button>
+    </div>
+    <div class="sim-grid">
+      <div>
+        <div class="grp"><label>البريد الإلكتروني للمُرسِل (Sender):</label><input type="text" id="sender" placeholder="مثال: info@example.com"></div>
+        <div class="grp"><label>موضوع الرسالة (Subject):</label><input type="text" id="subject" placeholder="اكتب عنوان الرسالة..."></div>
+        <div class="grp"><label>نص الرسالة (Body):</label><textarea id="body" rows="3" placeholder="اكتب محتوى الرسالة هنا..."></textarea></div>
+        <button class="run-btn" onclick="runFilter()">تشغيل خوارزمية الفحص ⚡</button>
+      </div>
+      <div class="res-panel">
+        <div>
+          <div id="banner" class="banner">في انتظار إدخال رسالة للفحص...</div>
+          <div style="display:flex; justify-content:space-between; font-size:0.9rem;">
+            <span>مؤشر نقاط الخطورة:</span><strong id="scoreTxt">0 / 10 (العتبة: 5)</strong>
+          </div>
+          <div class="bar"><div id="fill" class="fill"></div></div>
+        </div>
+        <div>
+          <strong style="color:var(--primary); font-size:0.95rem;">سجل القواعد المنطبقة:</strong>
+          <ul id="logs" class="logs"><li>لم يتم تنفيذ الفحص بعد.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec-title"><span>03.</span> المهام الهندسية الخمس للمبرمج في هذا النظام</h2>
+  <div class="grid-4">
+    <div class="card"><div class="num">1</div><h3>هندسة الميزات</h3><p>فحص الرسائل يدوياً لاستخراج الكلمات والأنماط المميزة للرسائل المزعجة.</p></div>
+    <div class="card"><div class="num">2</div><h3>صياغة القواعد</h3><p>بناء قوائم الحظر (Blacklist) وكتابة تعبيرات نمطية (Regex) لكشف التحايل.</p></div>
+    <div class="card"><div class="num">3</div><h3>معايرة الأوزان</h3><p>تحديد نقاط خطورة لكل قاعدة وضبط عتبة القرار (Threshold) بدقة.</p></div>
+    <div class="card"><div class="num">4</div><h3>معالجة الأخطاء</h3><p>تقليل حجب الرسائل المهمة (False Positives) ومنع مرور الضارة.</p></div>
+    <div class="card"><div class="num">5</div><h3>الصيانة المستمرة</h3><p>تحديث الكود يومياً لمواجهة الحيل الجديدة، مما يبرر الانتقال لتعلم الآلة.</p></div>
+  </div>
+
+  <footer>تطوير الطالب: سيف صابر جلال البحيري • مدرسة أحمد سلامة الثانوية العسكرية بنين بمنوف • إشراف أ/ بسمة حماد • 2026/2027</footer>
+</div>
+
+<script>
+function loadPreset(type) {
+  if (type === 'blacklist') {
+    document.getElementById('sender').value = 'alert@win-prize-now.net';
+    document.getElementById('subject').value = 'إشعار هام بخصوص حسابك';
+    document.getElementById('body').value = 'يرجى مراجعة البيانات المرفقة فوراً.';
+  } else if (type === 'obfuscated') {
+يُرجى استخدام الرمز البرمجي بحذر.
+document.getElementById('sender').value = 'offers@unknown-deals.com';
+document.getElementById('subject').value = 'عرض Fr33 لفترة محدودة!!!';
+document.getElementById('body').value = 'اربح مليون جنيه الآن، اضغط هنا فورا عبر: bit.ly';
+} else if (type === 'safe') {
+document.getElementById('sender').value = 'basma.hammad@moe.edu.eg';
+document.getElementById('subject').value = 'موعد مناقشة مشروع البكالوريا';
+document.getElementById('body').value = 'تحية طيبة يا سيف، يرجى الحضور غداً لتقديم العرض التقديمي لمادة البرمجة والذكاء الاصطناعي.';
+}
+runFilter();
+}
+function runFilter() {
+const sender = document.getElementById('sender').value.trim().toLowerCase();
+const subject = document.getElementById('subject').value.trim();
+const body = document.getElementById('body').value.trim();
+const text = (subject + ' ' + body).toLowerCase();
+const banner = document.getElementById('banner');
+const scoreTxt = document.getElementById('scoreTxt');
+const fill = document.getElementById('fill');
+const logsEl = document.getElementById('logs');
+if (!sender && !subject && !body) { alert('من فضلك أدخل بيانات الرسالة أو اختر تجربة جاهزة!'); return; }
+let score = 0, logs = [];
+const blacklist = ['free-money.xyz', 'win-prize-now.net', 'urgent-bank-alert.org'];
+const domain = sender.includes('@') ? sender.split('@')[1] : '';
+if (blacklist.includes(domain)) {
+banner.className = 'banner spam';
+banner.innerHTML = '🚫 النتيجة: SPAM (حظر فوري - قائمة سوداء)';
+scoreTxt.innerText = '10 / 10 (حظر مباشر)';
+fill.style.width = '100%'; fill.style.background = '#f43f5e';
+logsEl.innerHTML = <li><strong>قاعدة 1 (Blacklist):</strong> النطاق (${domain}) مدرج في القائمة السوداء.</li>;
+return;
+}
+const patterns = [
+{ r: /f\sr\s[e3]\s*[e3]/i, d: 'تعبير نمطي لكلمة محظورة متلاعب بها (Free / Fr33)' },
+{ r: /م\sـ\sج\sـ*\sا\sن\sـ\s*ي/i, d: 'تعبير نمطي لكلمة (مجاني) بأحرف متقطعة' },
+{ r: /اربح\s+مليون/i, d: 'عبارة احتيال مالي (اربح مليون)' },
+{ r: /اضغط\s+هنا\s+فورا/i, d: 'عبارة استعجال مشبوهة (اضغط هنا فورا)' }
+];
+patterns.forEach(p => { if (p.r.test(text)) { score += 4; logs.push(<strong>Regex (+4 نقاط):</strong> ${p.d}); } });
+if (text.includes('http://')) { score += 3; logs.push('روابط (+3 نقاط): وجود رابط غير مشفر (HTTP).'); }
+const excl = (text.match(/!/g) || []).length;
+if (excl >= 3) { score += 2; logs.push(<strong>تنسيق (+2 نقطة):</strong> إفراط في علامات التعجب (${excl} علامات).); }
+fill.style.width = Math.min((score / 10) * 100, 100) + '%';
+scoreTxt.innerText = ${score} / 10 (العتبة: 5);
+if (score >= 5) {
+banner.className = 'banner spam'; banner.innerHTML = '🚫 النتيجة: SPAM (بريد مزعج)'; fill.style.background = '#f43f5e';
+} else {
+banner.className = 'banner safe'; banner.innerHTML = '✅ النتيجة: INBOX (رسالة آمنة)'; fill.style.background = '#10b981';
+}
+if (logs.length === 0) logs.push('لم تنطبق أي قاعدة حظر؛ الرسالة سليمة تماماً.');
+logsEl.innerHTML = logs.map(l => <li>${l}</li>).join('');
+}
+
+
+
+**أتأكد إزاي إنه اتنسخ كامل؟**
+اتأكد إن أول سطر في المفكرة عندك هو `<!DOCTYPE html>` وآخر سطر هو `</html>`، واحفظه باسم **`index.html`** بترميز **UTF-8**.
+
+<FollowUp>
+افتح الصفحة في المتصفح وجرب الأزرار التلاتة قدامك، وقولي اشتغلت تمام ولا لأ! ولو جاهز، نكتب آخر حاجة وهي **كلمة العرض الشفهي (تقول إيه قدام الأستاذة بسمة حماد ولجنة التقييم)**!
+</FollowUp>
